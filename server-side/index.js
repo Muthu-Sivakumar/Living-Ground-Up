@@ -3,7 +3,6 @@ import logger from 'morgan'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {articles_db} from './mongodb.js'
-import { ObjectId } from 'mongodb'
 
 /* the express server instance listening to a single port */
 const app = express();
@@ -38,19 +37,23 @@ app.post("/api/sendArticle", async function (req, res){
     };
     const collection = await articles_db.collection("Articles");
     const result = await collection.insertOne(newDoc);
+    console.log("MongoDB response after adding article: \n\n", result, "\n");
     res.status(200).send('received article');
   }
   catch(e){
     console.error(e);
     res.status(500).send("error sending data to mongodb");
   }
-  console.log(req.body);
+
+  console.log("article sent: \n\n", req.body);
 });
 
 app.get("/api/getArticles", async function(req, res){
-  /* retrieving articles and saving to res */
+  /* retrieve articles, save to res */
   try{
     const articles = await articles_db.collection('Articles').find({}).toArray();
+    console.log("ARTICLES\n", articles);
+    /* send JSON as network text, set header to JSON */
     res.json(articles);
   }
   /* errors during retrieval */
@@ -58,12 +61,12 @@ app.get("/api/getArticles", async function(req, res){
     console.error(e);
     res.status(500).send('error retrieving MongoDB documents');
   }
-  console.log("retrieved articles");
+  console.log("GET complete");
 });
 
 /* 
-  fallback - used for page refreshes (rebuilds page, react-router sees
-  browser URL and maps to page routing (routes.jsx)
+  fallback - used on page refresh
+    rebuilds page, react-router sees browser URL, then maps to page routes
 */
 app.get('/{*anyWebPage}', function(req, res){
   res.sendFile(path.join(__dirname, '../client-side/react-app/dist/index.html'));

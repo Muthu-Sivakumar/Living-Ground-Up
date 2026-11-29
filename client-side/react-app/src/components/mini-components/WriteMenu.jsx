@@ -3,7 +3,7 @@ import ArticleTime from './ArticleTime.jsx'
 import ArticleTitle from './ArticleTitle.jsx'
 import ArticleText from './ArticleText.jsx'
 import '../css/WriteMenu.css'
-import React, {useState} from 'react';
+import {useState} from 'react';
 
 
 /* client sends HTTP req to server */
@@ -38,6 +38,7 @@ async function sendData(formElement){
   }
 
 }
+
 /*
   stop form submission
   supply the <form> that called the event

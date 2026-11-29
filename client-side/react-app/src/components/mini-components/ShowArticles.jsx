@@ -3,58 +3,54 @@ import { useEffect, useState } from "react";
 
 function ShowArticles(){
   const [isLoading, setIsLoading] = useState(true);
-  const [articles, setArticles] = useState();
-
-  /* runs side-effects after components render.*/
-  useEffect(async function(){
-    let article_list = [];
+  const [articles, setArticles] = useState([]);
+  
+  async function renderArticles(){
     try{
-      const path = "/api/getArticles";
-      const response = await fetch(path, {method: 'GET'});
+      const response = await fetch("/api/getArticles", {method: 'GET'});
       if(response.ok){
-        /* code retrieving articles */
-        article_list = await response.json();
-        console.log('received articles from MongoDB!');
+        /* retrieve articles, parse back into usable JS */
+        const article_list = await response.json();
+        window.alert(JSON.stringify(article_list, null, 2));
+        setArticles(article_list);
       }
       else
         console.error('Server-side error within req/res: ', response.status);
-      
     }
     catch(e){
       console.error('Network error sending/receiving req/req: ', e);
     }
-    return function(){
+    finally{
       setIsLoading(false);
-      setArticles(article_list);
-      console.log("Done loading articles. Will render now.");
-    }  
-  }, [])
+    }
+  }
 
-  
-  const t1 = 'lorem ipsum dolor sit amet consectetur adipiscing elit pariatur adipiscing qui mollit harum qui qui esse voluptate ea eu id id cupiditate est praesentium lorem sit libero lorem ea deserunt cum quo est esse nihil aliquip accusamus atque eiusmod irure harum veniam cillum animi elit officia est reprehenderit quod praesentium molestias qui labore dolorum in dolorem atque id culpa cillum temporibus sint consequat consequat magna';
 
+  useEffect(function(){
+    renderArticles();
+    return function(){
+      window.alert("run the following cleanup operations: N/A");
+    }
+  }
+  , [])
+
+
+  /* below code should be a "pure" function - same I=O + no side-effects */
   return (
     <>
-      if(isLoading){
+      {isLoading ? (
         <p>Loading articles...</p>
-      }
-      else{
-        {articles.map((article) =>{
+      ) : (
+        /* render articles one-by-one*/
+        articles.map((article) => (
           <OneArticle 
             articleType={article.articleType}
             articleTime={article.articleTime}
             articleTitle={article.articleTitle}
-            articleText={article.articleText}
-          />
-        })}
-      }
-
-      <OneArticle 
-        articleType="Type B"
-        articleTime="11/27/26"
-        articleTitle="Hmmm.... My First Title"
-        articleText={t1}/>
-      
+            articleText={article.articleText}/>
+        ))
+        
+      )}
     </>
   )
 }

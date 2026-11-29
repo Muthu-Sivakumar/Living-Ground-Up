@@ -1,3 +1,11 @@
+11/28/2026
+Feature Development - Setup Article Rendering
+
+  - using Claude Code, I was able to connect my client and server
+  files to render the articles in the MongoDB db on the user's window
+  - will take time to break
+  - then create a git commit explaining what the code does
+
 11/27/27
 Feature Development - Setting up Article Render
 
