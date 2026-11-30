@@ -1,3 +1,6 @@
+11/30/26
+Adding Content - Cleaned up typos in About page
+
 11/29/26
 Merging blog-feature into main branch
   
