@@ -1,4 +1,23 @@
 11/29/26
+Merging blog-feature into main branch
+  
+  Changes
+    - split code into React frontend + Express backend
+    - added favicon
+    - added "Attributions" page
+    - create "Articles" page
+      - connects to MongoDB to display articles
+      - "Write Article" button toggles visibility on article menu
+    - modified "About" page content for clarity
+
+  To-do
+    - upon pressing "submit" button in write article menu, trigger
+    useEffect to fetch the db again (new article will be in DB,
+    trigger useEffect, and article shows)
+    - add content to Genuine Joy page
+    - configure how to host Express.js backend
+
+11/29/26
 Adding Content - Modified Home Page for clarity
 
 11/28/2026
@@ -505,3 +524,4 @@ Key
   Brainstorming
   Learning
   Adding Content
+  Merge x into y
