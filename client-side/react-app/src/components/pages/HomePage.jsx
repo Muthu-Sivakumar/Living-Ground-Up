@@ -56,7 +56,7 @@ function HomePage(){
   const p11= `This kind of genuine joy is not mutually exclusive to
     the peace of mind described in the previous section, but it
     can definitely be diminished when someone's peace of mind
-    has gaps.`;
+    has gaps.`;          
   const p12 = `Not too long ago I was developing a website called "Solar
     Media", named as a play on the growing "Solarpunk" movement.
     The website was designed to foster a community of Solarpunk
