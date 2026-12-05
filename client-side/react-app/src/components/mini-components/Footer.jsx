@@ -11,7 +11,7 @@ function Footer(){
         <span className='m'>
           <span>Author: Muthuraman Sivakumar</span>
           <span>muthufrisco2@gmail.com</span>
-          <span>Updated Nov 2026</span>
+          <span>Updated Dec 2026</span>
         </span>
       </div>
     </>

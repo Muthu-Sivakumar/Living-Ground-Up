@@ -17,6 +17,14 @@ function Attribution(){
         <div className="BoxSub">
           <TitleSub title='Attributions' />
           
+          <TitleSection title="Website's Icon in Browser Tab" />
+          <p>Pixel art potted plant (I altered background opacity to 0%) - 
+              <a href="https://www.magnific.com/free-vector/flat-
+              design-flower-pixel-art-illustration_23320730.htm"
+              target='_blank'>
+                Image by magnific
+              </a>
+          </p>
           <TitleSection title="About This Site" />
           <p>Campfire Pixelart - <a href="https://www.magnific.com/free-vector/pixel-art-vacation-background_29019073.htm#fromView=search&page=1&position=0&uuid=ddd75a76-8978-49fb-8245-e059711477f2&track=ais_hybrid&query=Pixel+campfire">Image by pikisuperstar on Magnific</a></p>
 

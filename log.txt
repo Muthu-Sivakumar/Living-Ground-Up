@@ -1,4 +1,13 @@
 12/4/26
+Codebase Refactor - Frontend Overhaul (majority done)
+
+  - Changed most of the frontend by simply replacing the old frontend with
+  new frontend
+  - To-do
+    - repurposing "Write Article" Menu for "Write Comment" box
+    - connecting comments to MongoDB
+
+12/4/26
 Codebase Refactor - Frontend and Content Overhaul
 
   - Used Claude to replace old client-side code with new
