@@ -1,0 +1,8 @@
+.articleBtn{
+  background-color: rgb(205, 165, 113);
+  cursor: pointer;
+  margin-bottom: 10px;
+  border: 1px solid black;
+
+  display: var(--show, block);
+}

@@ -1,8 +1,7 @@
 import HomePage from "./components/pages/HomePage"
 import PeaceOfMind from "./components/pages/PeaceOfMind"
-import GenuineJoy from "./components/pages/GenuineJoy"
-import Articles from "./components/pages/Articles"
-import Attribtuion from "./components/pages/Attribution"
+import Joy from "./components/pages/Joy"
+import Attribution from "./components/pages/Attribution"
 
 const routes = [
   {
@@ -15,15 +14,11 @@ const routes = [
   },
   {
     path: "/Joy",
-    Component: GenuineJoy
+    Component: Joy
   },
   {
-    path: "/Articles",
-    Component: Articles
-  },
-  {
-    path: "/Attribution",
-    Component: Attribtuion
+    path: "/Attributions",
+    Component: Attribution
   }
 
 ]

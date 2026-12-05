@@ -5,32 +5,29 @@ import '../css/BoxSub.css'
 import TitleSub from '../mini-components/TitleSub.jsx'
 import TitleSection from '../mini-components/TitleSection.jsx'
 import Paragraph from '../mini-components/Paragraph.jsx'
+import Article1 from '../articles/Article1.jsx'
+import Article2 from '../articles/Article2.jsx'
+import '../css/ArticleButton.css'
+import { useState } from 'react'
+import Footer from '../mini-components/Footer.jsx'
 
 
 function PeaceOfMind(){
-  const p1 = `Peace of mind refers to the sense of peace that comes from
-					having safety nets in your life.`;
-  const p2 = `Whether this be from having a financial cushion, healthy
-					body, secure housing, or a self-hosted food system, you need
-					to feel safe.`;
+  const p1 = `My definition of "Peace of Mind" is the sense of 
+    security and independence you get from safety nets.`;
 
-  const p3 = `This page depics different levels of safety nets that
-					contribute to someone's sense of peace. The safety nets are
-					described below, ranked in ascending order of strength:`;
-  const p4 = `A bullet-proof life means someone can just live securely
-						within the systems around them. This means preventing
-						personal disasters from ruining their life (e.g. managing
-						to afford housing and utilities, preventing health issues)`;
-  const p5 = `Built on top of a bullet-proof life, a self-sustaining
-						life means someone can start to abstract parts of their
-						life away from other sources and bring control back into
-						their life (e.g. self-sustaining food systems, renewable
-						energy)`;
-  const p6 = `A bullet-proof and self-sustaining life detail how
-						individuals can provide safety nets for themselves within
-						the systems they live in. A well-protected life details
-						how the systems themselves can provide safety nets to the
-						people living in them.`;
+  const p2 = `Below are my self-described categories of safety nets
+    that contribute to someone's Peace of Mind:`;
+  const p3 = `A cushion safety net gives someone security in the case
+    of an unforeseen event. This can include having extra in a monthly
+    budget, taking care of your body, and having a financial cushion
+    for emergencies.`;
+  const p4 = `A self-sufficient safety net reduces your reliance on an
+    external source. This can look like multiple incomes to rely less
+    on a job, setting up a home grid, and growing your own vegetables.`;
+
+  const [showA1, setShowA1] = useState(true);
+  const [showA2, setShowA2] = useState(true);
 
   return (
     <>
@@ -39,22 +36,42 @@ function PeaceOfMind(){
         <TitleMain />
         <Navbar />
         <div className="BoxSub">
+
           <TitleSub title='Peace of Mind' />
           <TitleSection title='What is "Peace of Mind"?' />
           <Paragraph para={p1} />
+          <TitleSection title='Subcategories of Peace of Mind' />
           <Paragraph para={p2} />
-          <TitleSection title='Peace of Mind' />
-          <Paragraph para={p3} />
           <ol>
-            <li>Bullet-proof</li>
+            <li>Cushion</li>
+            <Paragraph para={p3} />
+            <li>Self-sufficient</li>
             <Paragraph para={p4} />
-            <li>Self-sustaining</li>
-            <Paragraph para={p5} />
-            <li>Well-protected</li>
-            <Paragraph para={p6} />
           </ol>
+
+          <br />
+          <br />
+          <h2 style={{textAlign: 'center'}}>Articles</h2>
+          <button className='articleBtn'
+            onClick={() => setShowA1(!showA1)}>
+              Peace of Mind (Cushion) - On Maintaining Health
+          </button>
+          <div style={{display: showA1 ? 'none':'inline'}}>
+            <Article1 />
+          </div>
+          
+          <button className='articleBtn'
+            onClick={() => setShowA2(!showA2)}>
+              Peace of Mind (Self-sufficient) - On Growing Food
+          </button>
+          <div style={{display: showA2 ? 'none':'inline'}}>
+            <Article2 />
+          </div>
+
         </div>
 
+        <Footer />
+        
       </div>
     </>
   )

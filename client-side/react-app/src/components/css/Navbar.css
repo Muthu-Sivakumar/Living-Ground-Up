@@ -1,6 +1,6 @@
 /* the brown bar that the navbar sections below fill */
 .navbar {
-	background-color: rgb(163, 97, 73);
+	background-color: rgb(199, 110, 78);
 
 	width: 100%;
 	height: 60px;
@@ -16,7 +16,6 @@
 	flex-wrap: nowrap;
 	align-items: stretch; /*cross axis*/
 }
-
 /* styling applied to each navbar section */
 .navbar .child {
 	display: flex;
@@ -43,7 +42,6 @@
 .navbar .child.r {
 	border-left: 1px solid black;
 }
-
 /* styling the link on each navbar page */
 .navbar a {
 	text-decoration: none;

@@ -6,77 +6,45 @@ import TitleSub from '../mini-components/TitleSub.jsx'
 import TitleSection from '../mini-components/TitleSection.jsx'
 import Paragraph from '../mini-components/Paragraph.jsx'
 import End from '../mini-components/End.jsx'
-
+import Footer from '../mini-components/Footer.jsx'
+import campfire from '../images/campfire.jpg'
+import '../css/HomePage.css'
 
 function HomePage(){
   const p1 = `I made Living Ground Up to share my views on what
-					constitutes a quality life.`;
-  const p2 = `This site is split between two broad ideas: how people
-					can achieve peace of mind and what creates genuine joy. These
-          broad topics are umbrellas to sub-topics.`;
+    constitutes a quality life. This site is split between two broad 
+    ideas: how people can achieve peace of mind and what creates joy.
+    These broad topics are umbrellas to sub-topics, explained in their 
+    own pages.`;
 
-  const p3 = `In my view, people's default state is contentment. When
-					life's problems bare their fangs, you move from a state of
-					contentment to a state of panic/fear/anxiety/etc. If these
-					problems become long-term, your life is tainted with
-					negative undertones. You may enjoy yourself temporarily, but
-					when those positive feelings are gone you return to that
-					negative base state.`;
-  const p4 = `That is why I believe safety nets are so important to
-              our overall well-being.`;
-  const p5 = `A safety net means you are aren't living precariously and
-          can stand on your own feet without someone else's help. It
-          offers stability and disaster protection, and ultimately,
-        peace of mind.`;
-  const p6 = `To be precise, what I am describing is a "tangible" peace
-          of mind. These are things that, on paper, provide a safety
-          net to someone and offer freedom to how we can live our lives.
-          Things like stable housing, financial cushions, and a healthy
-          body fall into this category.`;
-  const p7 = `While I will write about developing a "tangible" safety
-          net, devloping the mind is still important. Learning new 
-          philosophies, listening to different perspectives, and talking
-          to people are all important ways to develop a "mental safety 
-          net".`
-  const p8 = `Having faith your mind will find peace in hardship is
-          important to feeling secure in our daily lives. However,
-          we can't say for certain how we will react to first-time
-          circumstances. That is why I want to write about how people
-          can develop their own, tangible safety nets.`;
-
-  const p9 = `From my limited life experience (22 years y/o), I think
-          joy comes from a few items. Close bonds with respectful people,
-          opportunities to meet new people, access to third spaces, 
-          cultivating the body/mind/spirit, dedication to a craft,
-					spontaneity, and an appreciation of the natural world are what
-          I believe bring true joy.`;
-  const p10 = `While these ideas may seem arbitrarily chosen and
-          non-exhaustive, I can say these concepts are the root of
-          what has given me immense joy.`;
-  const p11= `This kind of genuine joy is not mutually exclusive to
-          the peace of mind described in the previous section, but it
-          can definitely be diminished when someone's peace of mind
-          has gaps.`;
-  
-  const p12 = `Not too long ago I was developing a website called "Solar
-					Media", named as a play of the growing "Solarpunk" movement.
-					The website was designed to foster a community of Solarpunk
-					enthusiasts and share how we can reach that vision. To
-					quickly brief, "Solarpunk" can be loosely defined as a vision
-					for future that centers around sustainable technology,
-          living in harmony with nature, and stronger communities.`;
-  const p13 = `It should also be noted that there isn't a single formal
-					definition of Solarpunk. In fact, I believe a lot of
-					Solarpunk's value isn't in the specifics of what it stands
-					for but rather how it motivates people to push for a future
-					they want to see.`;
-  const p14 = `As I developed Solar Media's website I realized I didn't
-          care so much about Solarpunk. Instead, I cared about how
-          Solarpunk's ideas could protect and bring joy in people's
-          lives.`;
-  const p15 = `Understanding this, I am developing this site to focus my
-					efforts towards what I truly care about - peace of mind and
-					genuine joy.`;
+  const p2 = `Without security, someone's wellbeing is at risk from
+    unpredictable events like medical bills or house floods. Without
+    independence, your wellbeing rests on external sources like a job
+    you don't like or a roommate you don't want. That is why I believe
+    safety nets are so important to our overall wellbeing.`;
+  const p3 = `A safety net means you aren't living precariously and
+    can stand on your own feet. It means stability, disaster 
+    protection, and ultimately contributes to your peace of mind.`;
+  const p4 = `Having the independence and security from safety nets
+    is great, but I wouldn't say just that alone is all it takes
+    to live a fulfilled life. There are things that bring feelings
+    of deep contentment and appreciation for the world around you.
+    As a shorthand, I use "Joy" as an umbrella to describe these
+    things. Experiencing these things is what makes us look fondly
+    at the life we've lived, are living, and will live.`;
+    
+  const p5 = `Not too long ago I was developing a website called
+    "Solar Media", named as a play on the growing "Solarpunk" movement.
+    To briefly explain, "Solarpunk" can be loosely defined as a vision
+    for a future that centers around sustainable technology,
+    living in harmony with nature, and stronger communities.
+    The website was designed to foster a community of Solarpunk
+    enthusiasts and share how we can reach that vision.`;
+  const p6 = `As I developed Solar Media's website I realized I didn't
+    care so much about Solarpunk itself. Instead, I cared about how
+    Solarpunk motivates people to push for a future they want to see.
+    As a result, I wanted to create a blog to share my views on what
+    makes a happy life.`;
 
   return (
     <>
@@ -88,26 +56,28 @@ function HomePage(){
           <TitleSub title='Welcome!' />
           <TitleSection title='What is "Living Ground Up"?' />
           <Paragraph para={p1} />
-          <Paragraph para={p2} />
-          <TitleSection title='Peace of Mind' />
-          <Paragraph para={p3} />
-          <Paragraph para={p4} />
-          <Paragraph para={p5} />
-          <Paragraph para={p6} />
-          <Paragraph para={p7} />
-          <Paragraph para={p8} />
-          <TitleSection title='Genuine Joy' />
-          <Paragraph para={p9} />
-          <Paragraph para={p10} />
-          <Paragraph para={p11} />
+          <br />
+          <TitleSection title='Peace of Mind and Joy' />
+          <div className='pageSplit_1'>
+            <div className='txt_1'>
+              <Paragraph para={p2} />
+              <Paragraph para={p3} />
+              <Paragraph para={p4} />
+            </div>
+            <div className="homeImg">
+              <img className='img_1' src={campfire}/>
+            </div>
+          </div>
+          <br />
           <TitleSection title='How I started this site' />
-          <Paragraph para={p12} />
-          <Paragraph para={p13} />
+          <Paragraph para={p5} />
           <span><b>I encourage you to check it out for yourself - you may like what you find!</b></span>
-          <Paragraph para={p14} />
-          <Paragraph para={p15} />
+          <Paragraph para={p6} />
         </div>
+        <br />
         <End />
+
+        <Footer />
 
       </div>
     </>

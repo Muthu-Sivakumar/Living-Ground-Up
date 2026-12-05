@@ -1,0 +1,23 @@
+/* splits text on left and img on right */
+.pageSplit_3{
+  display: grid;
+  grid-template-columns: 9fr 1fr 5fr;
+  grid-template-rows: auto;
+  grid-template-areas:
+  "txt . peaceImg";
+}
+
+.pageSplit_3 .txt_3{
+  grid-area: txt;
+}
+
+.pageSplit_3 .peaceImg{
+  grid-area: peaceImg;
+  align-self: center;
+}
+
+.img_3{
+  width: 100%;
+	height: auto;
+  border: 2px solid black;
+}

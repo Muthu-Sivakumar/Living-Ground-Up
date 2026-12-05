@@ -1,3 +1,14 @@
+12/4/26
+Codebase Refactor - Frontend and Content Overhaul
+
+  - Used Claude to replace old client-side code with new
+  - Will add what I need as I go
+
+12/1/26
+Codebase Refactor + Feature Development - Massive frontend overhaul
+  - rewrote content, added 4 articles, new attributions page,
+  4 images, footer, and page layout
+
 11/29/26
 Merging blog-feature into main branch
   

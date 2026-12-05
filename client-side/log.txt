@@ -1,0 +1,183 @@
+12/1/26
+Codebase Refactor + Feature Development - Massive frontend overhaul
+  - rewrote content, added 4 articles, new attributions page,
+  4 images, footer, and page layout
+
+10/29/26
+Brainstorming - What feature to build next? 
+  - have a spot on app to click and create blogs
+  - have a page dedicated to creating blogs
+    - these created blogs are then sent to their respective
+    pages automatically
+    - the pages dynamically fetch these blogs from a DB/API
+    and show the user
+  - perhaps i add auth later to make it realistic
+
+  I like idea 2. if i have time (after a week), can add idea 3
+  and launch
+
+10/29/26
+Codebase Cleanup - Deleted vanilla web dev files, kept React files
+
+10/29/26
+Codebase Cleanup - Ensuring consistent path declarations
+  - while using "path:[compon]" is the same as
+  "path:/[compon]", I will use the latter for
+  consistency to the <Link to="/[compon]"> declaration
+
+10/29/26
+Codebase Refactor - Figured out multi-page nav in react
+  - searched through docs + tutorials (declarative react v data react)
+    - noticed the "<Link>" component appended component paths to my URL
+  - read the react-router docs to learn how to use the <Link> component
+    - saw <Link replace />
+    - wasn't sure how to use it
+    - went to STACKOVERFLOW
+      - realized I missed the "/" in all of my paths I used in "<Link>"
+      - this was in the docs, but wasn't explicitly explained
+      - also, TOP introduced <Link> with "[component]"", not
+      "/[component]"
+    - maybe gemini could have helped
+    - but i was able to work on figuring out what each part of my
+    code does now
+      - Router
+        - Routes
+          - Route
+            - path, component
+    - was this useful - for now no. but who knows, i developed something 
+    for the long-term instead of finding the answer immediately. like
+    terrance tao said about math (applicable here), math isn't solved
+    because we found direct solutions. It is knowing the path to get
+    to that solution that is useful. A single one shot path to a
+    solution provides only that solution, but offers nothing else.
+    actually finding the path to that solution yourself offers
+    understanding and allows you to identify patterns to a broad range
+    instead of just that single instance
+    - i feel ok spending 20-30 min debugging and reading docs for this!
+
+10/29/26
+Codebase Refactor - Single-page -> Multi-page React App (2/2)
+  - installed react-router from npm
+  - imported { Link } from react-router
+
+  - HomePage -> Peace (good)
+  - HomePage -> Joy (good)
+
+  - the issue is the URL's stack on top of one another
+  - so it becomes .../Peace/Joy, not .../Peace -> ../Joy
+  - and vice versa
+    - HomePage -> Peace -> Joy (not working)
+    - HomePage -> Joy -> Peace (not working)
+
+  - will research how to make navigation "absolute"
+
+10/29/26
+Codebase Refactor - Single-page -> Multi-page React App (1/1)
+  - last commit I created a functioning single-page react app
+  - this commit I want to expand it to behave as a multi-page
+  react app with client-side routing
+  - this is the 1st iteration, will see feedback
+
+10/27/26
+Codebase Refactor - Created React HomePage
+
+  - Started transition to React from vanilla webdev SC
+  - Currently HomePage is setup
+  
+  - Need to setup routing on React for Navigation
+
+10/9/26
+Feature Development
+
+  Applied "user-page" to every .html page
+
+
+10/9/26
+Codebase Refactor
+    
+  bundled filed by hierarchy and if they are related, not
+  by the file type. i am doing this because i am devloping
+  on a feature-by-feature basis and inherit css files on top
+  of each other
+
+
+10/1/26
+Feature Development - Wrote the frontend for the user sign-up page
+
+  Wrote the frontend for the user sign-up page
+    user-page.html
+    user-page.css
+  
+  "breakpoints"
+    took a while to figure out the form formatting
+      learned that individual elements can be on grids
+      learned forms have two internal components, not one internal bodyp
+    took a while to figure out correct sizing for the form box
+      learned height/width is either statically set or dynamically set
+      margin and padding for spacing
+      elements are either divs (blocks) or spans (inline)
+        can adjust an element despite being block/inline by changing
+        margins 
+  notes
+    use css in a stacked manner (inheritance-style)
+    css grid is flexible. any element can be a parent container (use
+    divs tho) and any element can be on grid template areas (use spans).
+      set the parent element with a class, set the child with a class
+
+
+9/30/26
+First Practice - npm, .gitignore, buttons, js and events
+
+  Began using the following for the first time
+    npm to install and manage prettier
+    used a script in packages.json
+    .gitignore to ignore the node_modules/ folder 
+    making my first button
+    using and linking js to HTML
+    using events in js 
+
+
+9/29/26
+Learning - learning about root-relative paths and relative
+paths
+
+  Began using root-relative paths in project for consistency across
+  pages
+    saves dev time 
+  
+  will learn server hosting JIT and why relative path works there and
+  not for local hosting
+
+
+9/29/26
+Codebase Refactor - installed prettier using VSCode extension
+
+  used the goto HTML/CSS/JS formatter "prettier" to format files
+  within the project
+
+
+9/28/26
+Feature Development - completed "About This Site" page 
+
+  Following the same format as "TOP-SOLAR-MEDIA-JS"'s "Home" page, I
+  rewrote the content to fit "Living Ground Up"'s site
+
+
+9/28/26
+Codebase Refactor - keep relevant files from
+"TOP-SOLAR-MEDIA-JS"
+
+  I decided to halt development on "TOP-SOLAR-MEDIA-JS" to focus on a
+  smaller niche of content I feel I can commit myself towards learning
+  and creating a website about. 
+
+  I like the format from "TOP-SOLAR-MEDIA-JS" so I will keep the
+  relevant files from that project into this project
+
+
+Key
+  Codebase Refactor (appended Debugging)
+  Feature Development (appended Debugging)
+  Codebase Cleanup
+  Brainstorming
+  Learning

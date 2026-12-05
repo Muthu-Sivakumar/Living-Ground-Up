@@ -1,0 +1,23 @@
+/* splits text on left and img on right */
+.pageSplit_1{
+  display: grid;
+  grid-template-columns: 5fr 1fr 4fr;
+  grid-template-rows: auto;
+  grid-template-areas:
+  "txt . homeImg";
+}
+
+.pageSplit_1 .txt_1{
+  grid-area: txt;
+}
+.pageSplit_1 .homeImg{
+  grid-area: homeImg;
+  align-self: center;
+}
+
+.img_1{
+  width: 100%;
+	height: auto;
+  border: 4px solid black;
+}
+

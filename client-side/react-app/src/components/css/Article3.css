@@ -1,0 +1,23 @@
+/* splits text on left and img on right */
+.pageSplit_2{
+  display: grid;
+  grid-template-columns: 7fr 1fr 7fr;
+  grid-template-rows: auto;
+  grid-template-areas:
+  "joyImg . txt";
+}
+
+.pageSplit_2 .txt_2{
+  grid-area: txt;
+}
+
+.pageSplit_2 .joyImg{
+  grid-area: joyImg;
+  align-self: center;
+}
+
+.img_2{
+  width: 100%;
+	height: auto;
+  border: 2px solid black;
+}
