@@ -6,7 +6,6 @@ import TitleSub from '../mini-components/TitleSub.jsx'
 import TitleSection from '../mini-components/TitleSection.jsx'
 import Paragraph from '../mini-components/Paragraph.jsx'
 import End from '../mini-components/End.jsx'
-import Footer from '../mini-components/Footer.jsx'
 import campfire from '../images/campfire.jpg'
 import '../css/HomePage.css'
 
@@ -76,8 +75,7 @@ function HomePage(){
         </div>
         <br />
         <End />
-
-        <Footer />
+        <br />
 
       </div>
     </>

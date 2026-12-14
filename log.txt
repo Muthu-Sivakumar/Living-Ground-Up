@@ -1,3 +1,17 @@
+12/14/26
+Feature Addition - Write Comment + MongoDB connection
+
+  - swapped out for "Write Article" for "Write Comments" (just
+  replaced some wording and copied code)
+  - connected to MongoDB for each article
+    - each comment is stored with a tag to its respective article
+    number. all comments stored on a single MongoDB db and filtered on
+    GET req
+  
+  to-do
+    - can add live comment additions using an incrememnting counter to
+    trigger useEffects on each counter increment
+
 12/4/26
 Codebase Refactor - Frontend Overhaul (majority done)
 

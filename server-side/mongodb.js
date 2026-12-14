@@ -26,6 +26,6 @@ catch(e){
 }
 
 /* on the cluster, create an empty DB */
-const articles_db = client.db("Articles");
+const Comment_DB = client.db("Comment_DB");
 
-export {articles_db};
+export {Comment_DB};

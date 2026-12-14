@@ -9,8 +9,8 @@ import Article3 from '../articles/Article3.jsx'
 import Article4 from '../articles/Article4.jsx'
 import '../css/ArticleButton.css'
 import { useState } from 'react'
-import Footer from '../mini-components/Footer.jsx'
-
+import WriteCommentMenu from '../mini-components/WriteCommentMenu.jsx'
+import ShowComments from '../mini-components/ShowComments.jsx'
 
 function GenuineJoy(){
 
@@ -51,27 +51,31 @@ function GenuineJoy(){
             <Paragraph para={p4} />
           </ol>
             
-            <br />
-            <br />
-            <h2 style={{textAlign: 'center'}}>Articles</h2>
-            <button className='articleBtn'
-              onClick={() => setShowA1(!showA1)}>
-                Physical Joy - On Honing a Craft
-            </button>
-            <div style={{display: showA1 ? 'none':'block'}}>
-              <Article3 />
-            </div>
+          <br />
+          <br />
+          <TitleSection title='Articles' />
+          <p></p>
+          <button className='articleBtn'
+            onClick={() => setShowA1(!showA1)}>
+              Physical Joy - On Honing a Craft
+          </button>
+          <div style={{display: showA1 ? 'none':'block'}}>
+            <Article3 />
+            <WriteCommentMenu articleNum={3}/>
+            <ShowComments articleNum={3}/>            
+          </div>
 
-            <button className='articleBtn'
-              onClick={() => setShowA2(!showA2)}>
-                Non-Physical Joy - On Healthy Routines
-            </button>
-            <div style={{display: showA2 ? 'none':'block'}}>
-              <Article4 />
-            </div>
+          <button className='articleBtn'
+            onClick={() => setShowA2(!showA2)}>
+              Non-Physical Joy - On Healthy Routines
+          </button>
+          <div style={{display: showA2 ? 'none':'block'}}>
+            <Article4 />
+            <WriteCommentMenu articleNum={4}/>
+            <ShowComments articleNum={4}/>
+          </div>
         </div>
-
-        <Footer />
+        <br />
 
       </div>
     </>

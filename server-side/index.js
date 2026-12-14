@@ -2,7 +2,7 @@ import express from 'express'
 import logger from 'morgan'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {articles_db} from './mongodb.js'
+import {Comment_DB} from './mongodb.js'
 
 /* the express server instance listening to a single port */
 const app = express();
@@ -27,34 +27,39 @@ print key-value iterable (.js obj)
 send status code in response
 send JSON in response (.js obj -> JSON str) 
 */
-app.post("/api/sendArticle", async function (req, res){
+app.post("/api/sendComment", async function (req, res){
   try{
-    const newDoc = {
-      articleType: req.body.articleType,
-      articleTime: req.body.articleTime,
-      articleTitle: req.body.articleTitle,
-      articleText: req.body.articleText
+    const newComment = {
+      commentType: req.body.commentType,
+      commentTime: req.body.commentTime,
+      commentTitle: req.body.commentTitle,
+      commentText: req.body.commentText,
+      articleNum: Number(req.body.articleNum)
     };
-    const collection = await articles_db.collection("Articles");
-    const result = await collection.insertOne(newDoc);
-    console.log("MongoDB response after adding article: \n\n", result, "\n");
-    res.status(200).send('received article');
+    const Comment_Collection = await Comment_DB.collection("Comment_Collection");
+    const result = await Comment_Collection.insertOne(newComment);
+    console.log("MongoDB response after adding comment: \n\n", result, "\n");
+    res.status(200).send('received comment');
   }
   catch(e){
     console.error(e);
     res.status(500).send("error sending data to mongodb");
   }
-
   console.log("article sent: \n\n", req.body);
 });
 
-app.get("/api/getArticles", async function(req, res){
+app.get("/api/getComments", async function(req, res){
   /* retrieve articles, save to res */
   try{
-    const articles = await articles_db.collection('Articles').find({}).toArray();
-    console.log("ARTICLES\n", articles);
+    const articleNum = Number(req.query.articleNum);
+    
+    const comments = await Comment_DB.collection('Comment_Collection')
+      .find({ articleNum })
+      .sort({ _id: -1 })
+      .toArray();
     /* send JSON as network text, set header to JSON */
-    res.json(articles);
+    res.json(comments);
+    console.log("COMMENTS\n", comments);
   }
   /* errors during retrieval */
   catch(e){

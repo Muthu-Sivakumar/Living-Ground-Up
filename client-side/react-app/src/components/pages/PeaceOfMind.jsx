@@ -9,7 +9,8 @@ import Article1 from '../articles/Article1.jsx'
 import Article2 from '../articles/Article2.jsx'
 import '../css/ArticleButton.css'
 import { useState } from 'react'
-import Footer from '../mini-components/Footer.jsx'
+import WriteCommentMenu from '../mini-components/WriteCommentMenu.jsx'
+import ShowComments from '../mini-components/ShowComments.jsx'
 
 
 function PeaceOfMind(){
@@ -58,6 +59,8 @@ function PeaceOfMind(){
           </button>
           <div style={{display: showA1 ? 'none':'inline'}}>
             <Article1 />
+            <WriteCommentMenu articleNum={1}/>
+            <ShowComments articleNum={1}/>
           </div>
           
           <button className='articleBtn'
@@ -66,12 +69,13 @@ function PeaceOfMind(){
           </button>
           <div style={{display: showA2 ? 'none':'inline'}}>
             <Article2 />
+            <WriteCommentMenu articleNum={2}/>
+            <ShowComments articleNum={2}/>
           </div>
-
+          
         </div>
+        <br />
 
-        <Footer />
-        
       </div>
     </>
   )
